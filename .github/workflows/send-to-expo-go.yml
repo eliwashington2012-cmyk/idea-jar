@@ -1,0 +1,29 @@
+# Sends the latest Idea Jar to your Expo account so it opens in Expo Go.
+# Needs a repository secret named EXPO_TOKEN (your Expo access token).
+name: Send to Expo Go
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check for Expo token
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then echo "::error::Add your Expo token as a repository secret named EXPO_TOKEN"; exit 1; fi
+      - run: npm ci
+      - name: Link to your Expo account
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: npx eas-cli@latest init --non-interactive --force
+      - name: Send update
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: npx eas-cli@latest update --branch main --message "Idea Jar update" --non-interactive
