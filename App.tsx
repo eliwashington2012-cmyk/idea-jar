@@ -39,7 +39,7 @@ export default function App() {
         const toDeg = (v: number) => (Math.abs(v) <= 2 * Math.PI ? (v * 180) / Math.PI : v);
         let js = `window.__nativeTilt&&window.__nativeTilt(${toDeg(r.beta)},${toDeg(r.gamma)});`;
         const a = m.acceleration;
-        if (a && Math.hypot(a.x, a.y) > 12) js += `window.__nativeShake&&window.__nativeShake(${a.x},${a.y});`;
+        if (a && Math.hypot(a.x, a.y) > 5) js += `window.__nativeShake&&window.__nativeShake(${a.x},${a.y});`;
         web.current?.injectJavaScript(js + 'true;');
       });
     })();
